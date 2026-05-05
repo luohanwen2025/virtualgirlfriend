@@ -1,0 +1,6 @@
+- generic [ref=e22]:
+  - generic [ref=e23]:
+    - heading "选择你的她" [level=1] [ref=e24]
+    - paragraph [ref=e25]: 每一段故事，都从这里开始
+    - button "退出登录" [ref=e26] [cursor=pointer]
+  - button "开始聊天" [disabled] [ref=e29]

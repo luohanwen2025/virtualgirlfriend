@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(uuid()) @db.Uuid
+  username         String    @unique
+  email            String    @unique
+  passwordHash     String    @map("password_hash")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  lastLogin        DateTime? @map("last_login")
+  turnstileVerified Boolean   @default(false) @map("turnstile_verified")
+
+  conversations    Conversation[]
+  profiles         UserProfile[]
+  affectionScores  AffectionScore[]
+  imageTasks       ImageTask[]
+
+  @@map("users")
+}
+
+model Character {
+  id             String @id
+  name           String
+  type           String // "萌妹" | "御姐" | "温柔"
+  personality    String
+  catchphrases   Json
+  background     String
+  lifeExperience String @map("life_experience")
+  appearance     String
+  clothingStyle  String @map("clothing_style")
+  voiceConfig    Json   @map("voice_config")
+  baseImageUrl   String? @map("base_image_url")
+
+  conversations Conversation[]
+  profiles      UserProfile[]
+  affectionScores AffectionScore[]
+
+  @@map("characters")
+}
+
+model Conversation {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  characterId String @map("character_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user      User      @relation(fields: [userId], references: [id])
+  character Character @relation(fields: [characterId], references: [id])
+  messages  Message[]
+  imageTasks ImageTask[]
+
+  @@map("conversations")
+}
+
+model Message {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  role           String   // "user" | "assistant"
+  contentType    String   @default("text") @map("content_type") // "text" | "text+audio" | "text+image" | "text+audio+image"
+  textContent    String   @map("text_content")
+  audioUrl       String?  @map("audio_url")
+  imageUrl       String?  @map("image_url")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  @@map("messages")
+}
+
+model UserProfile {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  characterId  String   @map("character_id")
+  profileKey   String   @map("profile_key")
+  profileValue String   @map("profile_value")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user      User      @relation(fields: [userId], references: [id])
+  character Character @relation(fields: [characterId], references: [id])
+
+  @@unique([userId, characterId, profileKey])
+  @@map("user_profiles")
+}
+
+model AffectionScore {
+  id                    String   @id @default(uuid()) @db.Uuid
+  userId                String   @map("user_id") @db.Uuid
+  characterId           String   @map("character_id")
+  score                 Int      @default(50)
+  lastPhotoSentAtScore  Int?     @map("last_photo_sent_at_score")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  user      User      @relation(fields: [userId], references: [id])
+  character Character @relation(fields: [characterId], references: [id])
+
+  @@unique([userId, characterId])
+  @@map("affection_scores")
+}
+
+model ImageTask {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  conversationId String    @map("conversation_id") @db.Uuid
+  status         String    @default("pending") // "pending" | "done" | "failed"
+  imageUrl       String?   @map("image_url")
+  prompt         String
+  createdAt      DateTime  @default(now()) @map("created_at")
+  completedAt    DateTime? @map("completed_at")
+
+  user         User         @relation(fields: [userId], references: [id])
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  @@map("image_tasks")
+}

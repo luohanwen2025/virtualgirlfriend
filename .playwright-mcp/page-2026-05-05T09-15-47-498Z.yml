@@ -1,0 +1,14 @@
+- generic [ref=e7]:
+  - heading "心语" [level=1] [ref=e8]
+  - paragraph [ref=e9]: 你的专属陪伴
+  - generic [ref=e10]:
+    - button "登录" [ref=e11] [cursor=pointer]: 登录
+    - button "注册" [ref=e13] [cursor=pointer]
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]: ✉️
+      - textbox "邮箱或用户名" [active] [ref=e17]: testuser
+    - generic [ref=e18]:
+      - generic [ref=e19]: 🔒
+      - textbox "密码" [ref=e20]: "123456"
+    - button "登录" [ref=e21] [cursor=pointer]
