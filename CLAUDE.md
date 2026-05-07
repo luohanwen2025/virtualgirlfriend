@@ -17,7 +17,7 @@
 | AI LLM | doubao-seed-character（火山引擎） |
 | AI 图像 | doubao-seedream-5（火山引擎） |
 | AI TTS | qwen3-tts-flash（阿里 DashScope） |
-| 认证 | JWT + bcrypt + Cloudflare TURNSTILE |
+| 认证 | BetterAuth（邮箱/密码 + Google OAuth + 用户名）+ Cloudflare TURNSTILE |
 | 邮件 | Resend |
 
 ## Development Commands
@@ -31,7 +31,7 @@ npm run db:generate  # 生成 Prisma Client
 npm run db:studio    # 打开 Prisma Studio
 
 # 前端（在 frontend/ 目录下）
-npm run dev          # Vite 开发服务器（端口 5173，代理 /api → 3001）
+npm run dev          # Vite 开发服务器（端口 5174，代理 /api → 3001）
 npm run build        # 生产构建
 ```
 
@@ -41,7 +41,7 @@ npm run build        # 生产构建
 
 | 路由 | 文件 | 说明 |
 |------|------|------|
-| `/api/auth` | `routes/auth.js` | 注册、登录、TURNSTILE 验证 |
+| `/api/auth` | BetterAuth handler（`lib/auth.js`） | 注册、登录、Google OAuth、会话管理 |
 | `/api/characters` | `routes/characters.js` | 角色列表、角色详情 |
 | `/api/chat` | `routes/chat.js` | 会话管理、SSE 流式聊天、TTS、图片任务 |
 | `/api/images` | `routes/images.js` | 图片生成状态轮询 |
@@ -79,7 +79,7 @@ npm run build        # 生产构建
 
 ### 数据库表（Prisma schema）
 
-`users`, `characters`, `conversations`, `messages`, `user_profiles`, `affection_scores`, `image_tasks`
+`users`, `sessions`, `accounts`, `verifications`, `characters`, `conversations`, `messages`, `user_profiles`, `affection_scores`, `image_tasks`
 
 ---
 
