@@ -1,0 +1,18 @@
+- generic [ref=e7]:
+  - heading "心语" [level=1] [ref=e8]
+  - paragraph [ref=e9]: 你的专属陪伴
+  - button "使用 Google 登录" [ref=e10] [cursor=pointer]:
+    - img [ref=e11]
+    - text: 使用 Google 登录
+  - generic [ref=e18]: 或
+  - generic [ref=e20]:
+    - button "登录" [ref=e21] [cursor=pointer]: 登录
+    - button "注册" [ref=e23] [cursor=pointer]
+  - generic [ref=e24]:
+    - generic [ref=e25]:
+      - generic [ref=e26]: ✉️
+      - textbox "邮箱或用户名" [ref=e27]: playwright@test.com
+    - generic [ref=e28]:
+      - generic [ref=e29]: 🔒
+      - textbox "密码" [ref=e30]: test123456
+    - button "登录" [ref=e31] [cursor=pointer]

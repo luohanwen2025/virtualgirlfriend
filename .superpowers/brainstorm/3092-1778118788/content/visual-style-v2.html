@@ -1,0 +1,107 @@
+<h2>沉浸式故事风 — 配色与字体优化</h2>
+<p class="subtitle">调整了渐变过渡、字体层次和色彩协调性，请选择你偏好的方向</p>
+
+<div class="cards">
+  <div class="card" data-choice="c1-twilight" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: linear-gradient(180deg, #1B1B2F 0%, #2D2D44 25%, #6B4C7A 50%, #C47A8A 75%, #F5E6E0 100%); min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden;">
+      <!-- 装饰光效 -->
+      <div style="position: absolute; top: 15px; right: 25px; width: 50px; height: 50px; background: rgba(196, 122, 138, 0.25); border-radius: 50%; filter: blur(18px);"></div>
+      <div style="position: absolute; bottom: 40px; left: 20px; width: 70px; height: 70px; background: rgba(212, 114, 106, 0.2); border-radius: 50%; filter: blur(22px);"></div>
+
+      <!-- 时间戳 -->
+      <div style="font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; margin-bottom: 14px; text-transform: uppercase;">23:47</div>
+
+      <!-- 聊天气泡 -->
+      <div style="background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 6px; max-width: 200px;">
+        <div style="font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: 11px; color: rgba(196, 122, 138, 0.8); margin-bottom: 3px; font-weight: 500;">念念</div>
+        <div style="font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.5;">今天累了吧？早点休息哦 💕</div>
+      </div>
+      <div style="background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(255,255,255,0.1); max-width: 200px;">
+        <div style="font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.5;">明天我陪你去看日出好不好？🌅</div>
+      </div>
+
+      <!-- 品牌 -->
+      <div style="margin-top: 16px; text-align: center;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 22px; color: #F5E6E0; font-weight: 600; letter-spacing: 4px;">心语</div>
+        <div style="font-family: -apple-system, 'Helvetica Neue', sans-serif; font-size: 10px; color: rgba(196, 122, 138, 0.7); letter-spacing: 2px; margin-top: 3px;">VIRTUAL GIRLFRIEND</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C1. 暮光渐变</h3>
+      <p>深靛蓝 → 暮紫 → 玫瑰粉 → 暖白，模拟深夜到黎明的自然过渡。使用系统原生字体 + 思源宋体品牌名，干净利落。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>渐变过渡自然流畅</li><li>紫粉色调浪漫感强</li><li>字体层次清晰</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c2-midnight-rose" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: linear-gradient(180deg, #0D0D1A 0%, #1A1025 20%, #3D1F2E 45%, #8B4557 70%, #F2D7D5 100%); min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden;">
+      <!-- 装饰光效 -->
+      <div style="position: absolute; top: 20px; right: 35px; width: 40px; height: 40px; background: rgba(212, 114, 106, 0.3); border-radius: 50%; filter: blur(16px);"></div>
+      <div style="position: absolute; top: 50%; left: 15px; width: 60px; height: 60px; background: rgba(139, 69, 87, 0.25); border-radius: 50%; filter: blur(20px);"></div>
+
+      <!-- 时间戳 -->
+      <div style="font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 11px; color: rgba(212, 114, 106, 0.5); letter-spacing: 2px; margin-bottom: 14px;">23:47</div>
+
+      <!-- 聊天气泡 -->
+      <div style="background: linear-gradient(135deg, rgba(212, 114, 106, 0.12), rgba(139, 69, 87, 0.15)); backdrop-filter: blur(12px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(212, 114, 106, 0.15); margin-bottom: 6px; max-width: 200px;">
+        <div style="font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; font-size: 11px; color: rgba(212, 114, 106, 0.7); margin-bottom: 3px; font-weight: 500;">念念</div>
+        <div style="font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; font-size: 13px; color: rgba(242, 215, 213, 0.95); line-height: 1.5;">今天累了吧？早点休息哦 💕</div>
+      </div>
+      <div style="background: linear-gradient(135deg, rgba(212, 114, 106, 0.12), rgba(139, 69, 87, 0.15)); backdrop-filter: blur(12px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(212, 114, 106, 0.15); max-width: 200px;">
+        <div style="font-size: 13px; color: rgba(242, 215, 213, 0.95); line-height: 1.5;">明天我陪你去看日出好不好？🌅</div>
+      </div>
+
+      <!-- 品牌 -->
+      <div style="margin-top: 16px; text-align: center;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 22px; color: #F2D7D5; font-weight: 600; letter-spacing: 6px;">心语</div>
+        <div style="font-family: -apple-system, 'Helvetica Neue', sans-serif; font-size: 10px; color: rgba(212, 114, 106, 0.6); letter-spacing: 3px; margin-top: 3px;">VIRTUAL GIRLFRIEND</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C2. 暗夜玫瑰</h3>
+      <p>纯黑 → 深酒红 → 玫瑰灰 → 暖白，围绕品牌主色 #D4726A 展开。气泡泡边框带微弱珊瑚色光晕，与品牌完全统一。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>与品牌主色完全统一</li><li>深色对比度极高</li><li>高级感 + 情感温度兼顾</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c3-starry-warm" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: linear-gradient(180deg, #141E30 0%, #243B55 20%, #5C4B7A 40%, #C47A8A 65%, #FFF5F0 100%); min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden;">
+      <!-- 星点装饰 -->
+      <div style="position: absolute; top: 12px; left: 30px; width: 3px; height: 3px; background: rgba(255,255,255,0.6); border-radius: 50%;"></div>
+      <div style="position: absolute; top: 25px; right: 45px; width: 2px; height: 2px; background: rgba(255,255,255,0.4); border-radius: 50%;"></div>
+      <div style="position: absolute; top: 8px; right: 60px; width: 2px; height: 2px; background: rgba(255,255,255,0.3); border-radius: 50%;"></div>
+      <div style="position: absolute; top: 35px; left: 55px; width: 2px; height: 2px; background: rgba(255,255,255,0.5); border-radius: 50%;"></div>
+      <!-- 光效 -->
+      <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 40px; background: rgba(196, 122, 138, 0.15); border-radius: 50%; filter: blur(20px);"></div>
+
+      <!-- 时间戳 -->
+      <div style="font-family: -apple-system, 'SF Pro Text', sans-serif; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; margin-bottom: 14px;">23:47</div>
+
+      <!-- 聊天气泡 -->
+      <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(14px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; max-width: 200px;">
+        <div style="font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; font-size: 11px; color: rgba(255, 200, 180, 0.8); margin-bottom: 3px; font-weight: 500;">念念</div>
+        <div style="font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.5;">今天累了吧？早点休息哦 💕</div>
+      </div>
+      <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(14px); padding: 10px 16px; border-radius: 18px 18px 18px 4px; border: 1px solid rgba(255,255,255,0.12); max-width: 200px;">
+        <div style="font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.5;">明天我陪你去看日出好不好？🌅</div>
+      </div>
+
+      <!-- 品牌 -->
+      <div style="margin-top: 16px; text-align: center;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 22px; background: linear-gradient(180deg, #C47A8A, #D4726A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; letter-spacing: 5px;">心语</div>
+        <div style="font-family: -apple-system, 'Helvetica Neue', sans-serif; font-size: 10px; color: rgba(196, 122, 138, 0.6); letter-spacing: 2px; margin-top: 3px;">VIRTUAL GIRLFRIEND</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C3. 星空暖阳</h3>
+      <p>深蓝夜空 → 薰衣草 → 玫瑰粉 → 品牌暖白，配以星点装饰。品牌名使用渐变文字效果，兼顾浪漫感与品质感。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>星空元素增添浪漫氛围</li><li>色彩层次丰富</li><li>品牌名渐变效果精致</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

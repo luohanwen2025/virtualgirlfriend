@@ -1,0 +1,25 @@
+- generic [ref=e38]:
+  - generic [ref=e39]:
+    - heading "选择你的她" [level=1] [ref=e40]
+    - paragraph [ref=e41]: 每一段故事，都从这里开始
+    - button "退出登录" [ref=e42] [cursor=pointer]
+  - generic [ref=e43]:
+    - generic [ref=e44] [cursor=pointer]:
+      - heading "念念" [level=3] [ref=e49]
+      - generic [ref=e50]:
+        - generic [ref=e51]: 撒娇萌妹
+        - paragraph [ref=e52]: 天真烂漫，爱撒娇，有点小任性但很可爱，容易满足，喜欢被宠着，偶尔会闹小脾气但一哄就好
+        - paragraph [ref=e53]: "\"哼~你不理我了\""
+    - generic [ref=e54] [cursor=pointer]:
+      - heading "凌霜" [level=3] [ref=e59]
+      - generic [ref=e60]:
+        - generic [ref=e61]: 霸气御姐
+        - paragraph [ref=e62]: 独立自信，说话直接，有自己的主见，表面强势内心其实很细腻，偶尔会展现脆弱的一面，但很快又会竖起防线
+        - paragraph [ref=e63]: "\"少废话\""
+    - generic [ref=e64] [cursor=pointer]:
+      - heading "晓柔" [level=3] [ref=e69]
+      - generic [ref=e70]:
+        - generic [ref=e71]: 温柔体贴
+        - paragraph [ref=e72]: 温柔体贴，善解人意，说话轻声细语，很有耐心，喜欢照顾人，给人一种安心的感觉，有时会把别人的感受放在自己前面
+        - paragraph [ref=e73]: "\"今天辛苦了吧\""
+  - button "开始聊天" [disabled] [ref=e75]

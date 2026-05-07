@@ -1,0 +1,25 @@
+[     245ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:20102
+[     334ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3001/api/auth/me:0
+[     348ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3001/api/auth/me:0
+[     371ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5174/login:0
+[   45674ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3001/api/sign-up/email:0
+[   73072ms] [ERROR] You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it. @ http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:17253
+[   73095ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3001/api/auth/me:0
+[   73109ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3001/api/auth/me:0
+[   73127ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:15921:128)
+    at runWithFiberInDEV (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:997:72)
+    at commitDeletionEffectsOnFiber (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10175:19)
+    at recursivelyTraverseDeletionEffects (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10115:11)
+    at commitDeletionEffectsOnFiber (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10237:13)
+    at recursivelyTraverseDeletionEffects (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10115:11)
+    at commitDeletionEffectsOnFiber (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10272:13)
+    at recursivelyTraverseDeletionEffects (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10115:11)
+    at commitDeletionEffectsOnFiber (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10237:13)
+    at recursivelyTraverseDeletionEffects (http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:10115:11)
+[   73122ms] [WARNING] %s
+
+%s
+ An error occurred in the <div> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5174/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:6965
+[   73188ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5174/login:0

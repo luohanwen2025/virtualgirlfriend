@@ -1,0 +1,11 @@
+[     239ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=a241a2b7:20100
+[     387ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/api/auth/me:0
+[     403ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/api/auth/me:0
+[   59066ms] [ERROR] [vite] BetterAuthError: Invalid base URL: /api. Please provide a valid base URL. @ http://localhost:5173/@vite/client:881
+[   59069ms] [ERROR] [vite] Failed to reload /src/hooks/useAuth.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:881
+[   59564ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:20102
+[   59584ms] Invalid base URL: /api. Please provide a valid base URL.
+[  239694ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:20102
+[  239694ms] Invalid base URL: /api. Please provide a valid base URL.
+[  241086ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=fd6bec34:20102
+[  241147ms] Invalid base URL: /api. Please provide a valid base URL.

@@ -1,0 +1,39 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - progressbar [ref=e6]
+    - main [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e18]:
+          - img [ref=e20]
+          - generic [ref=e25]: 使用 Google 账号登录
+        - generic [ref=e26]:
+          - heading "登录" [level=1] [ref=e27]
+          - generic [ref=e29]:
+            - text: 继续前往
+            - button "心语" [ref=e30] [cursor=pointer]
+      - generic [ref=e38]:
+        - generic [ref=e43]:
+          - textbox "邮箱或电话号码" [ref=e44]
+          - generic: 邮箱或电话号码
+        - button "忘记了邮箱？" [ref=e48] [cursor=pointer]
+      - generic [ref=e50]:
+        - button "下一步" [ref=e54]:
+          - generic [ref=e57]: 下一步
+        - button "创建账号" [ref=e62]:
+          - generic [ref=e65]: 创建账号
+  - contentinfo [ref=e69]:
+    - combobox "更改语言 简体中文" [ref=e73] [cursor=pointer]:
+      - generic:
+        - generic: 简体中文
+      - generic:
+        - img
+    - list [ref=e75]:
+      - listitem [ref=e76]:
+        - link "帮助" [ref=e77] [cursor=pointer]:
+          - /url: https://support.google.com/accounts?hl=zh-CN&p=account_iph
+      - listitem [ref=e78]:
+        - link "隐私权" [ref=e79] [cursor=pointer]:
+          - /url: https://accounts.google.com/TOS?loc=JP&hl=zh-CN&privacy=true
+      - listitem [ref=e80]:
+        - link "条款" [ref=e81] [cursor=pointer]:
+          - /url: https://accounts.google.com/TOS?loc=JP&hl=zh-CN

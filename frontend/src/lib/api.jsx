@@ -11,13 +11,6 @@ async function request(path, options = {}) {
   return data;
 }
 
-export const auth = {
-  register: (body) => request('/auth/register', { method: 'POST', body: JSON.stringify(body) }),
-  login: (body) => request('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
-  logout: () => request('/auth/logout', { method: 'POST' }),
-  me: () => request('/auth/me'),
-};
-
 export const characters = {
   list: () => request('/characters'),
   get: (id) => request(`/characters/${id}`),
