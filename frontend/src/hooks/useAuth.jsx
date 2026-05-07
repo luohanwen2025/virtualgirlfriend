@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, createContext, useContext } from "react";
 import { authClient } from "../lib/auth-client";
 
-const API_BASE = "http://localhost:3001/api";
+const API_BASE = `${import.meta.env.VITE_API_BASE_URL || "http://localhost:3001"}/api`;
 
 const AuthContext = createContext(null);
 
@@ -49,7 +49,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const loginWithGoogle = useCallback(async () => {
-    const res = await fetch("http://localhost:3001/api/auth/sign-in/social", {
+    const res = await fetch(`${API_BASE}/auth/sign-in/social`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
