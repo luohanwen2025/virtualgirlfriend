@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { username } from "better-auth/plugins";
+import { captcha } from "better-auth/plugins";
 import { PrismaClient } from "@prisma/client";
 import { randomUUID } from "crypto";
 
@@ -31,7 +32,13 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     },
   },
-  plugins: [username()],
+  plugins: [
+    username(),
+    captcha({
+      provider: "cloudflare-turnstile",
+      secretKey: process.env.TURNSTILE_SECRET_KEY,
+    }),
+  ],
   user: {
     fields: {
       password: "passwordHash",

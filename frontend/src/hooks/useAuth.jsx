@@ -30,12 +30,16 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
-  const register = useCallback(async (username, email, password) => {
+  const register = useCallback(async (username, email, password, turnstileToken) => {
     const result = await authClient.signUp.email({
       email,
       password,
       name: username,
       username,
+    }, {
+      headers: {
+        "x-captcha-response": turnstileToken,
+      },
     });
     if (result.error) throw new Error(result.error.message || "注册失败");
     const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });

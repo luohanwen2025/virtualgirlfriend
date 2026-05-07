@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 export default function LoginPage() {
   const [tab, setTab] = useState("login");
   const [form, setForm] = useState({ username: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState(null);
+  const turnstileRef = useRef(null);
   const { login, register, loginWithGoogle, user } = useAuth();
   const navigate = useNavigate();
 
@@ -18,22 +22,50 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (tab === "register" && !turnstileToken) {
+      setError("请完成人机验证");
+      return;
+    }
     setLoading(true);
     try {
       if (tab === "login") {
         await login(form.email, form.password);
       } else {
-        await register(form.username, form.email, form.password);
+        await register(form.username, form.email, form.password, turnstileToken);
       }
       navigate("/select");
     } catch (err) {
       setError(err.message);
+      setTurnstileToken(null);
     } finally {
       setLoading(false);
     }
   };
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+
+  useEffect(() => {
+    if (tab !== "register" || !TURNSTILE_SITE_KEY || !turnstileRef.current) return;
+    setTurnstileToken(null);
+    let widgetId;
+    const tryRender = () => {
+      if (window.turnstile) {
+        widgetId = window.turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: (token) => setTurnstileToken(token),
+        });
+      } else {
+        const timer = setTimeout(tryRender, 200);
+        return () => clearTimeout(timer);
+      }
+    };
+    tryRender();
+    return () => {
+      if (widgetId !== undefined && window.turnstile) {
+        window.turnstile.remove(widgetId);
+      }
+    };
+  }, [tab]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FAF6F3] via-[#F5EDE8] to-[#FFF0ED] relative overflow-hidden">
@@ -72,14 +104,14 @@ export default function LoginPage() {
           {/* Tab */}
           <div className="flex border-b border-warm-divider mb-6">
             <button
-              onClick={() => { setTab("login"); setError(""); }}
+              onClick={() => { setTab("login"); setError(""); setTurnstileToken(null); }}
               className={`flex-1 pb-3 text-sm transition-colors relative ${tab === "login" ? "text-warm-text font-semibold" : "text-warm-text-hint"}`}
             >
               登录
               {tab === "login" && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-[2px] bg-primary rounded" />}
             </button>
             <button
-              onClick={() => { setTab("register"); setError(""); }}
+              onClick={() => { setTab("register"); setError(""); setTurnstileToken(null); }}
               className={`flex-1 pb-3 text-sm transition-colors relative ${tab === "register" ? "text-warm-text font-semibold" : "text-warm-text-hint"}`}
             >
               注册
@@ -126,6 +158,10 @@ export default function LoginPage() {
                 required
               />
             </div>
+
+            {tab === "register" && TURNSTILE_SITE_KEY && (
+              <div ref={turnstileRef} className="flex justify-center min-h-[65px]" />
+            )}
 
             {error && <p className="text-error text-xs text-center">{error}</p>}
 

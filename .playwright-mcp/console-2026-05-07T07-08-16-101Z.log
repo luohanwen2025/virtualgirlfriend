@@ -1,0 +1,1 @@
+[     460ms] The requested module '/node_modules/.vite/deps/better-auth_client_plugins.js?v=fd6bec34' does not provide an export named 'captchaClient'
